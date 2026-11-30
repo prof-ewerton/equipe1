@@ -8,7 +8,7 @@ def install():
 
     try:
         cursor = connection.cursor()
-        
+
         cursor.execute("DROP TABLE IF EXISTS astronautas")
         
         # Tabela astronautas
