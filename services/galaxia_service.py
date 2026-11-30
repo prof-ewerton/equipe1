@@ -78,14 +78,3 @@ def create(self, nome, qtdEstrela, tipo, habitavel):
     finally:
         connection.close()
            
-## RF04 — Exclusão em lote por critérios
-
-Disponibilizar a exclusão simultânea de múltiplos registros com base nos seguintes critérios:
-
-- Por Tipo: excluir todos os registros associados a um determinado valor do atributo Tipo, informado ou selecionado pelo usuário.
-- Por Boolean: excluir todos os registros cujo atributo Boolean possua o valor `true` ou `false`, conforme seleção do usuário.
-- Por Integer: excluir todos os registros cujo atributo Integer possua valor superior ou inferior a um número informado pelo usuário.
-
-Antes de efetivar a operação, deverá ser apresentada a quantidade de registros que serão excluídos, seguida de uma solicitação de confirmação. A exclusão deverá ser realizada no banco de dados SQLite.
-
-        
