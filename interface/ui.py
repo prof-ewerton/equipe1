@@ -1,4 +1,6 @@
-from services.astronautas_service import create
+from services.astronautas_service import (
+    create
+)
 from services.galaxia_service import create
 
 class Ui:
@@ -6,7 +8,7 @@ class Ui:
     def __init__(self):
 
         self.MENU_OPTIONS = [
-            (1, "Astronautas", self.menu_entity_one),
+            (1, "Astronautas", self.cadastrar_astronauta),
             (2, "Cadastrar galáxia", self.cadastrar_galaxia)
         ]
 
@@ -70,6 +72,7 @@ class Ui:
         print("\n===== CADASTRAR GALÁXIA =====")
         print("0 - Sair")
         print("1 - Cadastrar galaxia")
+        print("")
         
         if option == "0":
             print("Saindo...")
@@ -87,3 +90,23 @@ class Ui:
                 print(f"Cadastrado com ID {galaxia_id}.")
             except ValueError as erro:
                 print(f"Erro: {erro}")
+                    
+    # CREATE
+    def cadastrar_astronauta(self):
+
+        print("\n===== CADASTRAR ASTRONAUTA =====")
+
+        nome = input("Nome: ")
+        idade = input("Idade: ")
+        emMissao = input("Em missão? (s/n): ").lower()
+        especialidade = input(
+            "Especialidade (luas, planetas, cometas): "
+        )
+
+        try:
+            print(
+                f"Astronauta cadastrado com sucesso! ID: {astronauta_id}"
+            )
+
+        except ValueError as erro:
+            print(f"Erro: {erro}")

@@ -11,7 +11,7 @@ def create(self, nome, qtdEstrela, tipo, habitavel):
     except (ValueError, TypeError):
         raise ValueError("Quantidade de estrelas deve ser um número inteiro.")
     
-    elif qtdEstela < 0:
+    if qtdEstela < 0:
         raise ValueError("Quantidade de estrelas não pode ser negativa.")
         
     if habitavel not in ("s", "n"):

@@ -3,22 +3,27 @@ from database.connection import get_connection
 def install():
 
     connection = get_connection()
+
     try:
         cursor = connection.cursor()
-        
-        #Tabela astronautas
+
+        # Apaga a tabela anterior
+        cursor.execute("DROP TABLE IF EXISTS astronautas")
+
+        # Cria novamente a tabela
         cursor.execute("""
-            CREATE TABLE IF NOT EXISTS astronautas (
+            CREATE TABLE astronautas (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
-                idade INTEGER,
-                emMissao BOOLEAN NOT NULL DEFAULT TRUE,
+                idade INTEGER NOT NULL,
+                emMissao BOOLEAN NOT NULL,
                 especialidade TEXT NOT NULL
             )
         """)
         
-        #Tabela galaxias
+        #Apaga a tabela caso exista
         cursor.execute("DROP TABLE IF EXISTS galaxias")
+         #Tabela galaxias 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS galaxias(
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -28,35 +33,51 @@ def install():
                 tipo TEXT
              )
         """)
-        
-        cursor.execute("SELECT COUNT(*) FROM astronautas")
-        if cursor.fetchone()[0] == 0:
-            astronautas_iniciais = [("Natalia", 19, True, "luas"),
-                                    ("Ediene", 22, False, "planetas"),
-                                    ("Jamili", 21, True, "cometas"),
-                                    ("Lucas", 20, False, "buracos negros"),
-                                    ("Felipe" 21, True, "estrelas")]
-            cursor.executemany("INSERT INTO astronautas (nome, idade, emMissao, especialidade) VALUES (?, ?, ?, ?)", astrounautas_iniciais)     
-        
-        
-        def create(self, astronauta):
-            cursor.execute("""
-                INSERT INTO astronautas (nome, idade, emMissao, especialidade)
-                VALUES (?, ?, ?) """, (astronauta.nome, astronauta.idade, astronauta.emMissao, astronauta.especialidade))
-            return cursor.lastrowid
             
         if cursor.fetchone()[0] == 0:
+            #Galaxias iniciais
             galaxias_iniciais = [
-                ("Via Lactea", 12, "gasosa", True),
-                ("Andromeda", 7, "luminosa", False),
-                ("Cinturiao", 20, "terrosa", True),
-                ("Terraformar", 3, "gasosa", False),
-                ("Escaldante", 30, "luminosa", False)]
-            cursor.executemany(""" INSERT INTO galaxias(nome, qtdEstrela, tipo, habitavel) VALUES (?, ?, ?, ?) """, galaxias_iniciais)
-                
-        connection.commit()
+                ("Via lactea", 12, True, "gasosa"),
+                ("Andromeda", 7, False, "luminosa"),
+                ("Cinturião", 20, True, "terrosa"),
+                ("Terraformar", 5, False, "gasosa"),
+                ("Escaldante", 15, True, "luminosa")]
+            
+            #Insere registros na tabelas
+            cursor.executemany(""" INSERT INTO galaxias
+                (nome, qtdEstrela, habitavel, tipo)
+                VALUES (?, ?, ?, ?)
+            """, galaxias_iniciais)
+            
+ 
+        # Cinco astronautas iniciais
+        astronautas_iniciais = [
+            ("Natalia", 19, True, "luas"),
+            ("Ediene", 22, False, "planetas"),
+            ("Jamili", 21, True, "cometas"),
+            ("Lucas", 20, False, "luas"),
+            ("Felipe", 21, True, "planetas")
+        ]
+
+        # Insere os registros
+        cursor.executemany("""
+            INSERT INTO astronautas
+            (nome, idade, emMissao, especialidade)
+            VALUES (?, ?, ?, ?)
+        """, astronautas_iniciais)
+        print("Banco instalado com sucesso!")
+        print("5 astronautas cadastrados.")
+
+    except Exception as erro:
+        connection.rollback()
+        print(f"Erro ao instalar banco: {erro}")
+
     finally:
-        connection.close()        
+        connection.close()
+
 
 if __name__ == "__main__":
-    install()      
+    install()
+    
+
+       
