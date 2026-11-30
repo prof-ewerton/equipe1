@@ -1,30 +1,6 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
 from services.astronautas_service import (create as create_astronauta, read_all, read_by_id)
 from services.galaxia_service import (create as create_galaxia, delete_id_galaxia)
 from services.planeta_service import create as create_planeta
-=======
-
-
-from services.astronautas_service import (
-    create as create_astronauta,
-    read_all,
-    read_by_id,
-    update,
-    delete
-)
-
-
-from services.astronautas_service import (create as create_astronauta, read_all, read_by_id)
->>>>>>> ac02a1b18725d6e003271eefa731dec0adf9904d
-from services.galaxia_service import create as create_galaxia
-
-from services.planeta_service import (
-    create as create_planeta,
-    read_all as read_all_planetas,
-    read_by_id as read_planeta_by_id
-)
->>>>>>> 44578cb81a98cf120ffad91e2c058f60fcf21968
 
 class Ui:
 
@@ -37,14 +13,10 @@ class Ui:
             print("2 - Cadastrar galaxia")
             print("3 - Cadastrar planeta")
             print("4 - Listar astronautas")
-<<<<<<< HEAD
             print("5 - Pesquisar astronauta por id")
-            print("6 - Deletar galaxia")
-=======
-            print("5 - Pesquisar astronauta por ID")
-            print("6 - Listar planetas")
+            print("6 - Deletar galaxia") #usando a mesma numeracao
+            print("6 - Listar planetas")  #usando a mesma numeracao
             print("7 - Pesquisar planeta por ID")
->>>>>>> 44578cb81a98cf120ffad91e2c058f60fcf21968
             print("0 - Sair")
 
             opcao = input("Escolha uma opção: ")
@@ -63,20 +35,16 @@ class Ui:
 
             elif opcao == "5":
                 self.consultar_astronauta()
-<<<<<<< HEAD
             
             elif opcao == "6":
                 self.consultar_astronauta()
                 
-=======
-
             elif opcao == "6":
                 self.listar_planetas()
 
             elif opcao == "7":
                 self.consultar_planeta()
 
->>>>>>> 44578cb81a98cf120ffad91e2c058f60fcf21968
             elif opcao == "0":
                 print("Encerrando...")
                 break
@@ -261,9 +229,4 @@ class Ui:
 if __name__ == "__main__":
     ui = Ui()
     ui.show()
-<<<<<<< HEAD
->>>>>>> ediene/feature/rf03-excluir-registro
-=======
-    
 
->>>>>>> 44578cb81a98cf120ffad91e2c058f60fcf21968
