@@ -21,6 +21,7 @@ class Ui:
             print("1 - Cadastrar astronauta")
             print("2 - Cadastrar galaxia")
             print("3 - Cadastrar planeta")
+            print("4 - Deletar galaxia")
             print("0 - Sair")
 
             opcao = input("Escolha uma opção: ")
@@ -33,6 +34,9 @@ class Ui:
 
             elif opcao == "3":
                 self.cadastrar_planeta()
+                
+            elif opcao = "4":
+                self.deletar_galaxia()
 
             elif opcao == "0":
                 print("Encerrando...")
