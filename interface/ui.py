@@ -1,16 +1,6 @@
-<<<<<<< HEAD
-
-from services.astronautas_service import (
-    create as create_astronauta,
-    read_all,
-    read_by_id,
-    update,
-    delete
-)
-
+from services.astronautas_service import (create as create_astronauta, read_all, read_by_id)
 from services.galaxia_service import create as create_galaxia
 from services.planeta_service import create as create_planeta
-
 
 class Ui:
 
