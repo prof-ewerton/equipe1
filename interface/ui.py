@@ -7,6 +7,7 @@ from services.astronautas_service import (
 )
 
 from services.galaxia_service import create as create_galaxia
+from services.planeta_service import delete as delete_id_galaxia
 from services.planeta_service import create as create_planeta
 
 
@@ -89,6 +90,16 @@ class Ui:
 
         except ValueError as erro:
             print(f"Erro: {erro}")
+    
+    def deletar_galaxia(self):
+        print("\n===== DELETAR GALÁXIA =====")
+        
+        galaxia_id = input("ID da galáxia para deletar: ")
+        deletou = galaxia_service.delete(galaxia_id)
+        if deletou:
+            print("Galáxia deletada com sucesso.")
+        else:
+            print("Galáxia não encontrada.")
 
     # CREATE PLANETA
     def cadastrar_planeta(self):
