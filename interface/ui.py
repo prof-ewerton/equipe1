@@ -7,13 +7,13 @@ class Ui:
 
         self.MENU_OPTIONS = [
             (1, "Astronautas", self.menu_entity_one),
+            (2, "Cadastrar galáxia", self.cadastrar_galaxia)
         ]
 
     def show(self):
         while True:
             print("\n===== Universo =====")
 
-            # Exibe as opções dinamicamente
             for number, description, action in self.MENU_OPTIONS:
                 print(f"{number} - {description}")
 
@@ -45,7 +45,6 @@ class Ui:
         print("== Astronautas ==")
         print("0 - Sair")
         print("1 - Cadastrar astronauta")
-        print("2 - Cadastrar galaxia")
         
         option = input("Escolha uma opção: ")
         
@@ -66,7 +65,17 @@ class Ui:
             except ValueError as erro:
                 print(f"Erro: {erro}")
         
-        elif option == "2":
+    #Função galaxia
+    def cadastrar_galaxia(self):
+        print("\n===== CADASTRAR GALÁXIA =====")
+        print("0 - Sair")
+        print("1 - Cadastrar galaxia")
+        
+        if option == "0":
+            print("Saindo...")
+            show()
+        
+        elif option == "1":
             def create(self):    
                 nome = input("Nome: ")
                 qtdEstela = input("Quantidade estrela: ")
