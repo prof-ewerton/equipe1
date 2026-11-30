@@ -1,3 +1,4 @@
+
 from database.connection import get_connection
 
 
@@ -8,12 +9,9 @@ def install():
     try:
         cursor = connection.cursor()
 
-        # Apaga a tabela anterior
-        cursor.execute("DROP TABLE IF EXISTS astronautas")
-
-        # Cria novamente a tabela
+        # Tabela astronautas
         cursor.execute("""
-            CREATE TABLE astronautas (
+            CREATE TABLE IF NOT EXISTS astronautas (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
                 idade INTEGER NOT NULL,
@@ -21,50 +19,52 @@ def install():
                 especialidade TEXT NOT NULL
             )
         """)
-        
-         #Tabela galaxias 
+
+        # Tabela galaxias
         cursor.execute("""
-            CREATE TABLE IF NOT EXISTS galaxias(
-                id INTEGER PRIMARY KEY,
+            CREATE TABLE IF NOT EXISTS galaxias (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
                 qtdEstrela INTEGER,
                 tipo TEXT,
-                habitavel BOOL NOT NULL DEFAULT TRUE
-             )
+                habitavel BOOLEAN NOT NULL DEFAULT TRUE
+            )
         """)
-            
-        def create(self, galaxia):
-            cursor.execute("""
-                INSERT INTO VALUES itens (
-                "Via lactea", 12, "gasosa", True,
-                "Andromeda", 7, "luminosa", False,
-                "Cinturião", 20, "terrosa", True,
-                "Terraformar", 3, "venenosa", False,
-                "Escaldante", 30, "flamejante", False
-                 )
-             """, (galaxia.nome, galaxia.qtdEstrela, galaxia.tipo, galaxia.habitavel))
- 
+
+        # Tabela planetas
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS planetas (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nome TEXT NOT NULL,
+                qtdLuas INTEGER,
+                tipo TEXT,
+                habitavel BOOLEAN NOT NULL DEFAULT TRUE
+            )
+        """)
 
         # Cinco astronautas iniciais
-        astronautas_iniciais = [
-            ("Natalia", 19, True, "luas"),
-            ("Ediene", 22, False, "planetas"),
-            ("Jamili", 21, True, "cometas"),
-            ("Lucas", 20, False, "luas"),
-            ("Felipe", 21, True, "planetas")
-        ]
+        cursor.execute("SELECT COUNT(*) FROM astronautas")
 
-        # Insere os registros
-        cursor.executemany("""
-            INSERT INTO astronautas
-            (nome, idade, emMissao, especialidade)
-            VALUES (?, ?, ?, ?)
-        """, astronautas_iniciais)
+        if cursor.fetchone()[0] == 0:
+
+            astronautas_iniciais = [
+                ("Natalia", 19, True, "luas"),
+                ("Ediene", 22, False, "planetas"),
+                ("Jamili", 21, True, "cometas"),
+                ("Lucas", 20, False, "luas"),
+                ("Felipe", 21, True, "planetas")
+            ]
+
+            cursor.executemany("""
+                INSERT INTO astronautas
+                (nome, idade, emMissao, especialidade)
+                VALUES (?, ?, ?, ?)
+            """, astronautas_iniciais)
 
         connection.commit()
 
         print("Banco instalado com sucesso!")
-        print("5 astronautas cadastrados.")
+        print("Tabelas astronautas, galaxias e planetas verificadas.")
 
     except Exception as erro:
         connection.rollback()
@@ -76,6 +76,3 @@ def install():
 
 if __name__ == "__main__":
     install()
-    
-
-       
