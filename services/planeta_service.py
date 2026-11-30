@@ -1,10 +1,19 @@
 from entities.planeta import Planeta
-from database.insatll import install
+from database.install import install
 
-def create(self, nome, qtdLuas, tipo, habitavel ):
-    if not nome.strip(): 
+def create(nome, qtdLuas, tipo, habitavel):
+    if not nome.strip():
         raise ValueError("Nome obrigatório.")
-    elif qtdLuas < 0:
-        raise ValueError("Valor inexistente.")
-    planeta = Planeta(None, nome.strip(), qtdLuas, tipo, habitavel=True)
-    return self.install.create(planeta)
+
+    elif int(qtdLuas) < 0:
+        raise ValueError("Quantidade de luas inválida.")
+
+    planeta = Planeta(
+        nome.strip(),
+        int(qtdLuas),
+        tipo,
+        habitavel,
+        None
+    )
+
+    return install.create(planeta)
