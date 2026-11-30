@@ -55,3 +55,67 @@ def create(nome, idade, emMissao, especialidade):
 
     finally:
         connection.close()
+
+#Listagem de astronautas
+def read_all():
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT id, nome, idade, emMissao, especialidade
+            FROM astronautas
+        """)
+
+        resultados = cursor.fetchall()
+
+        astronautas = []
+
+        for item in resultados:
+            astronauta = Astronauta(
+                item[0],
+                item[1],
+                item[2],
+                bool(item[3]),
+                item[4]
+            )
+
+            astronautas.append(astronauta)
+
+        return astronautas
+
+    finally:
+        connection.close()
+        
+#Listagem por ID
+def read_by_id(astronauta_id):
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT id, nome, idade, emMissao, especialidade
+            FROM astronautas
+            WHERE id = ?
+        """, (astronauta_id,))
+
+        item = cursor.fetchone()
+
+        if item is None:
+            return None
+
+        return Astronauta(
+            item[0],
+            item[1],
+            item[2],
+            bool(item[3]),
+            item[4]
+        )
+
+    finally:
+        connection.close()
+
