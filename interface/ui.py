@@ -4,13 +4,13 @@ class Ui:
 
         self.MENU_OPTIONS = [
             (1, "Entity one", self.menu_entity_one),
+            (2, "Cadastrar galáxia", self.cadastrar_galaxia)
         ]
 
     def show(self):
         while True:
-            print("\n===== TEMA DA EQUIPE =====")
+            print("\n===== UNIVERSO  =====")
 
-            # Exibe as opções dinamicamente
             for number, description, action in self.MENU_OPTIONS:
                 print(f"{number} - {description}")
 
@@ -32,27 +32,31 @@ class Ui:
             
             if not selected:
                 print("Opção inválida. Tente novamente.")
+    
+    #Função galaxia
+    def cadastrar_galaxia(self):
+        print("\n===== CADASTRAR GALÁXIA =====")
 
-    def menu_entity_one(self):
-        print("\n===== Universo =====")
-        print("0 - Sair")
-        print("1 - Cadastrar galaxia ==")
+        nome = input("Nome: ")
+        qtdEstrela = input("Quantidade de estrelas: ")
 
-        option = input("Escolha uma opção: ")
-        
-        if option == "0":
-            print("Saindo...")
-            show()
-            break
+        habitavel = input("Habitável? (s/n): ")
+
+        tipo = input(
+            "Tipo (gasosa, luminosa, terrosa): "
+        )
             
-        elif option == "1":
-            def create(self):    
-                nome = input("Nome: ")
-                qtdEstela = input("Quantidade estrela: ")
-                tipo = input("Tipo: ")
-                habitavel = input("Habitável? (s/n): ")
-                try:
-                    galaxia_id = self.service.create(nome, qtdEstela, tipo, habitavel)
-                    print(f"Cadastrado com ID {galaxia_id}.")
-                    except ValueError as erro:
-                        print(f"Erro: {erro}")
+        try:
+            galaxia_id = criar_galaxia(
+                nome,
+                qtdEstrela,
+                tipo,
+                habitavel
+            )
+
+            print(
+                f"Galáxia cadastrada com sucesso! ID: {galaxia_id}"
+            )
+
+        except ValueError as erro:
+            print(f"Erro: {erro}")
