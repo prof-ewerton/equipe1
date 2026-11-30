@@ -1,5 +1,5 @@
 class Planeta:
-    def __init__(self, nome, qtdLuas, tipo, habitavel=True, id):
+    def __init__(self, nome, qtdLuas, tipo, habitavel, id):
         self.nome = nome
         self.qtdLuas = qtdLuas
         self.tipo = tipo
