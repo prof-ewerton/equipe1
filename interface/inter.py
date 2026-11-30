@@ -203,67 +203,6 @@ def delete(astronauta_id):
 
     finally:
         connection.close()
-        
-        
-
-//install
-
-from database.connection import get_connection
-
-
-def install():
-
-    connection = get_connection()
-
-    try:
-        cursor = connection.cursor()
-
-        # Apaga a tabela anterior
-        cursor.execute("DROP TABLE IF EXISTS astronautas")
-
-        # Cria novamente a tabela
-        cursor.execute("""
-            CREATE TABLE astronautas (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                nome TEXT NOT NULL,
-                idade INTEGER NOT NULL,
-                emMissao BOOLEAN NOT NULL,
-                especialidade TEXT NOT NULL
-            )
-        """)
-
-        # Cinco astronautas iniciais
-        astronautas_iniciais = [
-            ("Natalia", 19, True, "luas"),
-            ("Ediene", 22, False, "planetas"),
-            ("Jamili", 21, True, "cometas"),
-            ("Lucas", 20, False, "luas"),
-            ("Felipe", 21, True, "planetas")
-        ]
-
-        # Insere os registros
-        cursor.executemany("""
-            INSERT INTO astronautas
-            (nome, idade, emMissao, especialidade)
-            VALUES (?, ?, ?, ?)
-        """, astronautas_iniciais)
-
-        connection.commit()
-
-        print("Banco instalado com sucesso!")
-        print("5 astronautas cadastrados.")
-
-    except Exception as erro:
-        connection.rollback()
-        print(f"Erro ao instalar banco: {erro}")
-
-    finally:
-        connection.close()
-
-
-if __name__ == "__main__":
-    install()
-    
     
 //ui 
 from services.astronautas_service import (
@@ -273,7 +212,6 @@ from services.astronautas_service import (
     update,
     delete
 )
-
 
 class Ui:
 
