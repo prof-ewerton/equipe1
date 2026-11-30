@@ -65,3 +65,27 @@ def create(self, nome, qtdEstrela, tipo, habitavel):
         connection.close()
         
         
+ def delete_lote(galaxia_id, galaxia_qtdEstrela, galaxia_tipo, galaxia_habitavel):
+    connection = get_connection()
+    try:
+        cursor = connection.cursor()
+        cursor.execute("DELETE FROM galaxias WHERE id = ?", (galaxia_id,))
+        cursor.execute("DELETE FROM galaxias WHERE qtdEstrela = ?", (galaxia_qtdEstrela,))
+        cursor.execute("DELETE FROM galaxias WHERE tipo = ?", (galaxia_tipo,))
+        cursor.execute("DELETE FROM galaxias WHERE habitavel = ?", (galaxia_habitavel,))
+        connection.commit("Deseja excluir esses registro?")
+        return cursor.rowcount > 0
+    finally:
+        connection.close()
+           
+## RF04 — Exclusão em lote por critérios
+
+Disponibilizar a exclusão simultânea de múltiplos registros com base nos seguintes critérios:
+
+- Por Tipo: excluir todos os registros associados a um determinado valor do atributo Tipo, informado ou selecionado pelo usuário.
+- Por Boolean: excluir todos os registros cujo atributo Boolean possua o valor `true` ou `false`, conforme seleção do usuário.
+- Por Integer: excluir todos os registros cujo atributo Integer possua valor superior ou inferior a um número informado pelo usuário.
+
+Antes de efetivar a operação, deverá ser apresentada a quantidade de registros que serão excluídos, seguida de uma solicitação de confirmação. A exclusão deverá ser realizada no banco de dados SQLite.
+
+        
