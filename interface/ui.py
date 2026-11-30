@@ -1,4 +1,5 @@
 
+
 from services.astronautas_service import (
     create as create_astronauta,
     read_all,
@@ -7,6 +8,9 @@ from services.astronautas_service import (
     delete
 )
 
+
+from services.astronautas_service import (create as create_astronauta, read_all, read_by_id)
+>>>>>>> ac02a1b18725d6e003271eefa731dec0adf9904d
 from services.galaxia_service import create as create_galaxia
 
 from services.planeta_service import (
@@ -14,7 +18,6 @@ from services.planeta_service import (
     read_all as read_all_planetas,
     read_by_id as read_planeta_by_id
 )
-
 
 class Ui:
 
