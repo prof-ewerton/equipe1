@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 
 from services.astronautas_service import (
     create as create_astronauta,
@@ -9,7 +8,12 @@ from services.astronautas_service import (
 )
 
 from services.galaxia_service import create as create_galaxia
-from services.planeta_service import create as create_planeta
+
+from services.planeta_service import (
+    create as create_planeta,
+    read_all as read_all_planetas,
+    read_by_id as read_planeta_by_id
+)
 
 
 class Ui:
@@ -23,45 +27,38 @@ class Ui:
             print("2 - Cadastrar galaxia")
             print("3 - Cadastrar planeta")
             print("4 - Listar astronautas")
-            print("5 - Pesquisar astronauta por id")
+            print("5 - Pesquisar astronauta por ID")
+            print("6 - Listar planetas")
+            print("7 - Pesquisar planeta por ID")
             print("0 - Sair")
 
             opcao = input("Escolha uma opção: ")
 
             if opcao == "1":
                 self.cadastrar_astronauta()
-                
-            #possui dois opcao 2 de galaxia (ediene)
-            elif option == "2":
-                def create(self):    
-                    nome = input("Nome: ")
-                    qtdEstela = input("Quantidade estrela: ")
-                    tipo = input("Tipo: ")
-                    habitavel = input("Habitável? (s/n): ")
-                    
-                try:
-                    galaxia_id = self.service.create(nome, qtdEstela, tipo, habitavel)
-                    print(f"Cadastrado com ID {galaxia_id}.")
-                except ValueError as erro:
-                    print(f"Erro: {erro}")
-                    
 
             elif opcao == "2":
                 self.cadastrar_galaxia()
 
             elif opcao == "3":
                 self.cadastrar_planeta()
-                
+
             elif opcao == "4":
                 self.listar_astronautas()
-            
+
             elif opcao == "5":
                 self.consultar_astronauta()
-                
+
+            elif opcao == "6":
+                self.listar_planetas()
+
+            elif opcao == "7":
+                self.consultar_planeta()
+
             elif opcao == "0":
                 print("Encerrando...")
                 break
-            
+
             else:
                 print("Opção inválida!")
 
@@ -77,8 +74,6 @@ class Ui:
             "Especialidade (luas, planetas, cometas): "
         )
 
-        emMissao = emMissao == "s"
-
         try:
             astronauta_id = create_astronauta(
                 nome, idade, emMissao, especialidade
@@ -91,7 +86,7 @@ class Ui:
         except ValueError as erro:
             print(f"Erro: {erro}")
 
-    # READ ALL
+    # READ ALL ASTRONAUTAS
     def listar_astronautas(self):
 
         print("\n===== LISTA DE ASTRONAUTAS =====")
@@ -113,7 +108,7 @@ class Ui:
             print(f"Em missão: {missao}")
             print(f"Especialidade: {astronauta.especialidade}")
 
-    # READ BY ID
+    # READ BY ID ASTRONAUTA
     def consultar_astronauta(self):
 
         print("\n===== CONSULTAR ASTRONAUTA =====")
@@ -148,8 +143,6 @@ class Ui:
         tipo = input("Tipo: ")
         habitavel = input("Habitável? (s/n): ").lower()
 
-        habitavel = habitavel == "s"
-
         try:
             galaxia_id = create_galaxia(
                 nome, qtdEstela, tipo, habitavel
@@ -172,8 +165,6 @@ class Ui:
         tipo = input("Tipo: ")
         habitavel = input("Habitável? (s/n): ").lower()
 
-        habitavel = habitavel == "s"
-
         try:
             planeta_id = create_planeta(
                 nome, qtdLuas, tipo, habitavel
@@ -186,9 +177,54 @@ class Ui:
         except ValueError as erro:
             print(f"Erro: {erro}")
 
+    # READ ALL PLANETAS
+    def listar_planetas(self):
+
+        print("\n===== LISTA DE PLANETAS =====")
+
+        planetas = read_all_planetas()
+
+        if not planetas:
+            print("Nenhum planeta cadastrado.")
+            return
+
+        for planeta in planetas:
+
+            habitavel = "Sim" if planeta.habitavel else "Não"
+
+            print("-------------------------")
+            print(f"ID: {planeta.id}")
+            print(f"Nome: {planeta.nome}")
+            print(f"Quantidade de luas: {planeta.qtdLuas}")
+            print(f"Tipo: {planeta.tipo}")
+            print(f"Habitável: {habitavel}")
+
+    # READ BY ID PLANETA
+    def consultar_planeta(self):
+
+        print("\n===== CONSULTAR PLANETA =====")
+
+        try:
+            planeta_id = int(input("Digite o ID: "))
+
+            planeta = read_planeta_by_id(planeta_id)
+
+            if planeta is None:
+                print("Planeta não encontrado.")
+                return
+
+            print(f"ID: {planeta.id}")
+            print(f"Nome: {planeta.nome}")
+            print(f"Quantidade de luas: {planeta.qtdLuas}")
+            print(f"Tipo: {planeta.tipo}")
+            print(
+                f"Habitável: {'Sim' if planeta.habitavel else 'Não'}"
+            )
+
+        except ValueError as erro:
+            print(f"Erro: {erro}")
+
 
 if __name__ == "__main__":
     ui = Ui()
     ui.show()
-
-
