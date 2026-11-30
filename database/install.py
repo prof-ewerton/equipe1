@@ -1,23 +1,28 @@
 from database.connection import get_connection
 
+
 def install():
 
     connection = get_connection()
+
     try:
         cursor = connection.cursor()
-        
-        #Tabela astronautas
+
+        # Apaga a tabela anterior
+        cursor.execute("DROP TABLE IF EXISTS astronautas")
+
+        # Cria novamente a tabela
         cursor.execute("""
-            CREATE TABLE IF NOT EXISTS astronautas (
+            CREATE TABLE astronautas (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
-                idade INTEGER,
-                emMissao BOOLEAN NOT NULL DEFAULT TRUE,
+                idade INTEGER NOT NULL,
+                emMissao BOOLEAN NOT NULL,
                 especialidade TEXT NOT NULL
             )
         """)
         
-        #Tabela galaxias 
+         #Tabela galaxias 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS galaxias(
                 id INTEGER PRIMARY KEY,
@@ -27,22 +32,6 @@ def install():
                 habitavel BOOL NOT NULL DEFAULT TRUE
              )
         """)
-        
-        cursor.execute("SELECT COUNT(*) FROM astronautas")
-        if cursor.fetchone()[0] == 0:
-            astronautas_iniciais = [("Natalia", 19, True, "luas"),
-                                    ("Ediene", 22, False, "planetas"),
-                                    ("Jamili", 21, True, "cometas"),
-                                    ("Lucas", 20, False, "buracos negros"),
-                                    ("Felipe" 21, True, "estrelas")]
-            cursor.executemany("INSERT INTO astronautas (nome, idade, emMissao, especialidade) VALUES (?, ?, ?, ?)", astrounautas_iniciais)     
-        
-        
-        def create(self, astronauta):
-            cursor.execute("""
-                INSERT INTO astronautas (nome, idade, emMissao, especialidade)
-                VALUES (?, ?, ?) """, (astronauta.nome, astronauta.idade, astronauta.emMissao, astronauta.especialidade))
-            return cursor.lastrowid
             
         def create(self, galaxia):
             cursor.execute("""
@@ -54,10 +43,39 @@ def install():
                 "Escaldante", 30, "flamejante", False
                  )
              """, (galaxia.nome, galaxia.qtdEstrela, galaxia.tipo, galaxia.habitavel))
-            
-            connection.commit()
+ 
+
+        # Cinco astronautas iniciais
+        astronautas_iniciais = [
+            ("Natalia", 19, True, "luas"),
+            ("Ediene", 22, False, "planetas"),
+            ("Jamili", 21, True, "cometas"),
+            ("Lucas", 20, False, "luas"),
+            ("Felipe", 21, True, "planetas")
+        ]
+
+        # Insere os registros
+        cursor.executemany("""
+            INSERT INTO astronautas
+            (nome, idade, emMissao, especialidade)
+            VALUES (?, ?, ?, ?)
+        """, astronautas_iniciais)
+
+        connection.commit()
+
+        print("Banco instalado com sucesso!")
+        print("5 astronautas cadastrados.")
+
+    except Exception as erro:
+        connection.rollback()
+        print(f"Erro ao instalar banco: {erro}")
+
     finally:
-        connection.close()        
+        connection.close()
+
 
 if __name__ == "__main__":
-    install()      
+    install()
+    
+
+       
