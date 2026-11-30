@@ -1,5 +1,6 @@
+<<<<<<< HEAD
 from services.astronautas_service import (create as create_astronauta, read_all, read_by_id)
-from services.galaxia_service import create as create_galaxia
+from services.galaxia_service import (create as create_galaxia, delete_id_galaxia)
 from services.planeta_service import create as create_planeta
 
 class Ui:
@@ -14,6 +15,7 @@ class Ui:
             print("3 - Cadastrar planeta")
             print("4 - Listar astronautas")
             print("5 - Pesquisar astronauta por id")
+            print("6 - Deletar galaxia")
             print("0 - Sair")
 
             opcao = input("Escolha uma opção: ")
@@ -46,6 +48,9 @@ class Ui:
                 self.listar_astronautas()
             
             elif opcao == "5":
+                self.consultar_astronauta()
+            
+            elif opcao == "6":
                 self.consultar_astronauta()
                 
             elif opcao == "0":
@@ -151,6 +156,17 @@ class Ui:
 
         except ValueError as erro:
             print(f"Erro: {erro}")
+    
+    def deletar_galaxia(self):
+        print("\n===== DELETAR GALÁXIA =====")
+        
+        galaxia_id = input("ID da galáxia para deletar: ")
+        deletou = galaxia_service.delete(galaxia_id)
+        if deletou:
+            print("Galáxia deletada com sucesso.")
+        else:
+            print("Galáxia não encontrada.")
+
 
     # CREATE PLANETA
     def cadastrar_planeta(self):
@@ -180,5 +196,4 @@ class Ui:
 if __name__ == "__main__":
     ui = Ui()
     ui.show()
-
-
+>>>>>>> ediene/feature/rf03-excluir-registro

@@ -53,4 +53,15 @@ def create(self, nome, qtdEstrela, tipo, habitavel):
     finally:
         connection.close()
 
+
+ def delete_id_galaxia(galaxia_id):
+    connection = get_connection()
+    try:
+        cursor = connection.cursor()
+        cursor.execute("DELETE FROM galaxias WHERE id = ?", (galaxia_id,))
+        connection.commit()
+        return cursor.rowcount > 0
+    finally:
+        connection.close()
+        
         

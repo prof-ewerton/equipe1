@@ -1,3 +1,20 @@
+# Organização equipe/entidades:
+
+- Ediene (Galaxia):
+    - Nome (String);
+    - Quantidade de estrelas (Int),
+    - Habitável (Booleano).
+    - Tipo (String).
+
+- Natália (Astronalta):
+    - Nome (String);
+    - Idade (Int);
+    - Em missão (Booleano);
+    - Especialidade (String).
+
+- ?????
+
+
 # **Requisitos da avaliação prática**
 
 ## **Primeiro dia**
@@ -37,4 +54,5 @@ Organização equipe/entidades:
 
 
 - planeta nome(String), quantidadeLuas(Int), habitavel sim ou nao (Bool), tipo (String) - Jamili
+
 
