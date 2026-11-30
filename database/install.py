@@ -17,14 +17,15 @@ def install():
             )
         """)
         
-        #Tabela galaxias 
+        #Tabela galaxias
+        cursor.execute("DROP TABLE IF EXISTS galaxias")
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS galaxias(
-                id INTEGER PRIMARY KEY,
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
                 qtdEstrela INTEGER,
-                tipo TEXT,
-                habitavel BOOL NOT NULL DEFAULT TRUE
+                habitavel BOOL NOT NULL DEFAULT TRUE,
+                tipo TEXT
              )
         """)
         
@@ -44,23 +45,15 @@ def install():
                 VALUES (?, ?, ?) """, (astronauta.nome, astronauta.idade, astronauta.emMissao, astronauta.especialidade))
             return cursor.lastrowid
             
-        def create(self, galaxia):
-            cursor.execute("""
-                INSERT INTO VALUES itens (
-                "Via lactea", 12, "gasosa", True,
-                "Andromeda", 7, "luminosa", False,
-                "Cinturião", 20, "terrosa", True,
-                "Terraformar", 3, "venenosa", False,
-                "Escaldante", 30, "flamejante", False
-                 )
-             """, (galaxia.nome, galaxia.qtdEstrela, galaxia.tipo, galaxia.habitavel))
-            
-        def create(self, galaxia):
-            cursor.execute("""
-                INSERT INTO galaxias (nome, qtdEstela, tipo, habitavel)
-                VALUES (?, ?, ?) """, (galaxia.nome, galaxia.qtdEstrela, galaxia.tipo, galaxia.habitavel))
-            return cursor.lastrowid
-        
+        if cursor.fetchone()[0] == 0:
+            galaxias_iniciais = [
+                ("Via Lactea", 12, "gasosa", True),
+                ("Andromeda", 7, "luminosa", False),
+                ("Cinturiao", 20, "terrosa", True),
+                ("Terraformar", 3, "gasosa", False),
+                ("Escaldante", 30, "luminosa", False)]
+            cursor.executemany(""" INSERT INTO galaxias(nome, qtdEstrela, tipo, habitavel) VALUES (?, ?, ?, ?) """, galaxias_iniciais)
+                
         connection.commit()
     finally:
         connection.close()        
