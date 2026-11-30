@@ -1,5 +1,6 @@
+
 from services.astronautas_service import (create as create_astronauta, read_all, read_by_id)
-from services.galaxia_service import (create as create_galaxia, delete_id_galaxia)
+from services.galaxia_service import (create as create_galaxia, delete_id_galaxia, delete_lote)
 from services.planeta_service import create as create_planeta
 
 class Ui:
@@ -14,9 +15,10 @@ class Ui:
             print("3 - Cadastrar planeta")
             print("4 - Listar astronautas")
             print("5 - Pesquisar astronauta por id")
-            print("6 - Deletar galaxia") #usando a mesma numeracao
-            print("6 - Listar planetas")  #usando a mesma numeracao
+            print("6 - Listar planetas")
             print("7 - Pesquisar planeta por ID")
+            print("8 - Deletar galaxia")
+            print("9 - Deletar por lote")
             print("0 - Sair")
 
             opcao = input("Escolha uma opção: ")
@@ -38,12 +40,18 @@ class Ui:
             
             elif opcao == "6":
                 self.consultar_astronauta()
-                
+
             elif opcao == "6":
                 self.listar_planetas()
 
             elif opcao == "7":
                 self.consultar_planeta()
+            
+            elif opcao == "8":
+                self.deletar_galaxia()
+
+            elif opcao == "9":
+                self.deletar_lote()
 
             elif opcao == "0":
                 print("Encerrando...")
@@ -149,9 +157,30 @@ class Ui:
         print("\n===== DELETAR GALÁXIA =====")
         
         galaxia_id = input("ID da galáxia para deletar: ")
-        deletou = galaxia_service.delete(galaxia_id)
+        deletou = galaxia_service.delete_id_galaxia(galaxia_id)
         if deletou:
             print("Galáxia deletada com sucesso.")
+        else:
+            print("Galáxia não encontrada.")
+            
+    def deletar_galaxia_lote(self):
+        print("\n===== DELETAR LOTE =====")
+        
+        galaxia_id = input("ID da galáxia para deletar: ")
+        galaxia_qtdEstrela = input("Quanridade de estrelas para deletar: ")
+        deletar_id = galaxia_service.delete_lote(galaxia_id)
+        deletar_qtdEstrela = galaxia_service.delete_lote(galaxia_qtdEstrela)
+        deletar_tipo = galaxia_service.delete_lote(galaxia_tipo)
+        deletar_habitavel = galaxia_service.delete_lote(galaxia_habitavel)
+        
+        if deletar_id:
+            print("Galáxia deletada com sucesso.")
+        elif deletar_qtdEstrela:
+            print("Estrelas deletadas com sucesso.")
+        elif deletar_tipo:
+            print("Tipos deletados com sucesso.")
+        elif deletar_habitavel:
+            print("Habitável deletado com sucesso.")
         else:
             print("Galáxia não encontrada.")
 
@@ -226,7 +255,34 @@ class Ui:
             print(f"Erro: {erro}")
 
 
+    # CREATE ASTRONAUTA
+    def cadastrar_astronauta(self):
+
+        print("\n===== CADASTRAR ASTRONAUTA =====")
+
+        nome = input("Nome: ")
+        idade = input("Idade: ")
+        emMissao = input("Em missão? (s/n): ").lower()
+        especialidade = input(
+            "Especialidade (luas, planetas, cometas): "
+        )
+
+        emMissao = emMissao == "s"
+
+        try:
+            astronauta_id = create_astronauta(
+                nome, idade, emMissao, especialidade
+            )
+
+            print(
+                f"Astronauta cadastrado com sucesso! ID: {astronauta_id}"
+            )
+
+        except ValueError as erro:
+            print(f"Erro: {erro}")
+
+
 if __name__ == "__main__":
     ui = Ui()
     ui.show()
-
+>>>>>>> ediene/feature/rf04-excluisao-lote
