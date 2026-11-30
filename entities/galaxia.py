@@ -1,7 +1,8 @@
 class Galaxia:
-    def __init__(self, nome, qtdEstela, tipo, habitavel=True):
+    def __init__(self, id, nome, qtdEstrela, tipo, habitavel):
+        self.id = id
         self.nome = nome
-        self.qtdEstrela = qtdEstela
+        self.qtdEstrela = qtdEstrela
         self.tipo = tipo
         self.habitavel = habitavel
         

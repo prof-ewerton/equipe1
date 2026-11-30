@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 from services.astronautas_service import (
     create as create_astronauta,
@@ -189,4 +190,5 @@ class Ui:
 if __name__ == "__main__":
     ui = Ui()
     ui.show()
+
 
