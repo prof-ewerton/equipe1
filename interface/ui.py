@@ -15,8 +15,8 @@ class Ui:
             print("\n===== UNIVERSO =====")
             print("1 - Cadastrar astronauta")
             print("2 - Cadastrar galaxia")
-            print("3 - Listar astronautas")
-            print("4 - Pesquisar astronauta por id")
+            print("4 - Listar astronautas")
+            print("5 - Pesquisar astronauta por id")
             print("0 - Sair")
 
             opcao = input("Escolha uma opção: ")
@@ -37,10 +37,10 @@ class Ui:
                 except ValueError as erro:
                     print(f"Erro: {erro}")
                     
-            elif opcao == "3":
+            elif opcao == "4":
                 self.listar_astronautas()
 
-            elif opcao == "4":
+            elif opcao == "5":
                 self.consultar_astronauta()
             else:
                 print("Opção inválida!")
