@@ -1,97 +1,46 @@
 from services.astronautas_service import (
-    create
+    create as create_astronauta,
+    read_all,
+    read_by_id,
+    update,
+    delete
 )
-from services.galaxia_service import create
+
+from services.galaxia_service import create as create_galaxia
+from services.planeta_service import create as create_planeta
+
 
 class Ui:
 
-    def __init__(self):
-
-        self.MENU_OPTIONS = [
-            (1, "Astronautas", self.cadastrar_astronauta),
-            (2, "Cadastrar galáxia", self.cadastrar_galaxia)
-        ]
-
     def show(self):
+
         while True:
-            print("\n===== Universo =====")
 
-            for number, description, action in self.MENU_OPTIONS:
-                print(f"{number} - {description}")
-
+            print("\n===== UNIVERSO =====")
+            print("1 - Cadastrar astronauta")
+            print("2 - Cadastrar galaxia")
+            print("3 - Cadastrar planeta")
             print("0 - Sair")
-            print("1 - Astronauta")
 
-            option = input("Escolha uma opção: ")
+            opcao = input("Escolha uma opção: ")
 
-            if option == "0":
+            if opcao == "1":
+                self.cadastrar_astronauta()
+
+            elif opcao == "2":
+                self.cadastrar_galaxia()
+
+            elif opcao == "3":
+                self.cadastrar_planeta()
+
+            elif opcao == "0":
                 print("Encerrando...")
                 break
-            elif option == "1":
-                menu_entity_one()
-                break
 
-            selected = False
+            else:
+                print("Opção inválida!")
 
-            for item in self.MENU_OPTIONS:
-                if str(item[0]) == option:
-                    item[2]()
-                    selected = True
-                    break
-            
-            if not selected:
-                print("Opção inválida. Tente novamente.")
-
-    def menu_entity_one(self):
-        print("\n===== Universo =====")
-        print("== Astronautas ==")
-        print("0 - Sair")
-        print("1 - Cadastrar astronauta")
-        
-        option = input("Escolha uma opção: ")
-        
-        if option == "0":
-            print("Saindo...")
-            show()
-            
-        elif option == "1":
-            def create(self):
-                nome = input("Nome: ")
-                idade = input("Idade: ")
-                emMissao = input("Em missão: ")
-                especialidade = input("Especialidade: ")
-            
-            try:
-                astronauta_id = self.astronautas_service.create(nome, idade, emMissao, especialidade)
-                print(f"Cadastrado realizado com ID {item_id}.")
-            except ValueError as erro:
-                print(f"Erro: {erro}")
-        
-    #Função galaxia
-    def cadastrar_galaxia(self):
-        print("\n===== CADASTRAR GALÁXIA =====")
-        print("0 - Sair")
-        print("1 - Cadastrar galaxia")
-        print("")
-        
-        if option == "0":
-            print("Saindo...")
-            show()
-        
-        elif option == "1":
-            def create(self):    
-                nome = input("Nome: ")
-                qtdEstela = input("Quantidade estrela: ")
-                tipo = input("Tipo: ")
-                habitavel = input("Habitável? (s/n): ")
-                
-            try:
-                galaxia_id = self.service.create(nome, qtdEstela, tipo, habitavel)
-                print(f"Cadastrado com ID {galaxia_id}.")
-            except ValueError as erro:
-                print(f"Erro: {erro}")
-                    
-    # CREATE
+    # CREATE ASTRONAUTA
     def cadastrar_astronauta(self):
 
         print("\n===== CADASTRAR ASTRONAUTA =====")
@@ -103,10 +52,69 @@ class Ui:
             "Especialidade (luas, planetas, cometas): "
         )
 
+        emMissao = emMissao == "s"
+
         try:
+            astronauta_id = create_astronauta(
+                nome, idade, emMissao, especialidade
+            )
+
             print(
                 f"Astronauta cadastrado com sucesso! ID: {astronauta_id}"
             )
 
         except ValueError as erro:
             print(f"Erro: {erro}")
+
+    # CREATE GALAXIA
+    def cadastrar_galaxia(self):
+
+        print("\n===== CADASTRAR GALÁXIA =====")
+
+        nome = input("Nome: ")
+        qtdEstela = input("Quantidade de estrelas: ")
+        tipo = input("Tipo: ")
+        habitavel = input("Habitável? (s/n): ").lower()
+
+        habitavel = habitavel == "s"
+
+        try:
+            galaxia_id = create_galaxia(
+                nome, qtdEstela, tipo, habitavel
+            )
+
+            print(
+                f"Galáxia cadastrada com sucesso! ID: {galaxia_id}"
+            )
+
+        except ValueError as erro:
+            print(f"Erro: {erro}")
+
+    # CREATE PLANETA
+    def cadastrar_planeta(self):
+
+        print("\n===== CADASTRAR PLANETA =====")
+
+        nome = input("Nome: ")
+        qtdLuas = input("Quantidade de luas: ")
+        tipo = input("Tipo: ")
+        habitavel = input("Habitável? (s/n): ").lower()
+
+        habitavel = habitavel == "s"
+
+        try:
+            planeta_id = create_planeta(
+                nome, qtdLuas, tipo, habitavel
+            )
+
+            print(
+                f"Planeta cadastrado com sucesso! ID: {planeta_id}"
+            )
+
+        except ValueError as erro:
+            print(f"Erro: {erro}")
+
+
+if __name__ == "__main__":
+    ui = Ui()
+    ui.show()
