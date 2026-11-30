@@ -65,3 +65,16 @@ def create(self, nome, qtdEstrela, tipo, habitavel):
         connection.close()
         
         
+ def delete_lote(galaxia_id, galaxia_qtdEstrela, galaxia_tipo, galaxia_habitavel):
+    connection = get_connection()
+    try:
+        cursor = connection.cursor()
+        cursor.execute("DELETE FROM galaxias WHERE id = ?", (galaxia_id,))
+        cursor.execute("DELETE FROM galaxias WHERE qtdEstrela = ?", (galaxia_qtdEstrela,))
+        cursor.execute("DELETE FROM galaxias WHERE tipo = ?", (galaxia_tipo,))
+        cursor.execute("DELETE FROM galaxias WHERE habitavel = ?", (galaxia_habitavel,))
+        connection.commit("Deseja excluir esses registro?")
+        return cursor.rowcount > 0
+    finally:
+        connection.close()
+           
