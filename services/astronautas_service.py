@@ -17,7 +17,7 @@ def create(nome, idade, emMissao, especialidade):
     if emMissao not in ("s", "n"):
         raise ValueError("Em missão deve ser s ou n.")
 
-    emMissao = emMissao == "s"
+    emMissao = emMissao == "S"
 
     especialidades = ["luas", "planetas", "cometas"]
 
@@ -70,8 +70,13 @@ def read_all():
         """)
 
         resultados = cursor.fetchall()
-
         astronautas = []
+        
+        cursor = connection.cursor()
+        cursor.execute("""
+            SELECT COUNT(*) FROM astronautas
+        """)
+        total = cursor.fetchall()
 
         for item in resultados:
             astronauta = Astronauta(
@@ -84,7 +89,7 @@ def read_all():
 
             astronautas.append(astronauta)
 
-        return astronautas
+        return (astronautas, total)
 
     finally:
         connection.close()

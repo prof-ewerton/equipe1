@@ -20,22 +20,7 @@ class Ui:
 
             if opcao == "1":
                 self.cadastrar_astronauta()
-                
-            #possui dois opcao 2 de galaxia (ediene)
-            elif option == "2":
-                def create(self):    
-                    nome = input("Nome: ")
-                    qtdEstela = input("Quantidade estrela: ")
-                    tipo = input("Tipo: ")
-                    habitavel = input("Habitável? (s/n): ")
                     
-                try:
-                    galaxia_id = self.service.create(nome, qtdEstela, tipo, habitavel)
-                    print(f"Cadastrado com ID {galaxia_id}.")
-                except ValueError as erro:
-                    print(f"Erro: {erro}")
-                    
-
             elif opcao == "2":
                 self.cadastrar_galaxia()
 
@@ -100,7 +85,7 @@ class Ui:
             print(f"ID: {astronauta.id}")
             print(f"Nome: {astronauta.nome}")
             print(f"Idade: {astronauta.idade}")
-            print(f"Em missão: {missao}")
+            print(f"Em missão: {astronauta.emMissao}")
             print(f"Especialidade: {astronauta.especialidade}")
 
     # READ BY ID
