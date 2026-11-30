@@ -36,5 +36,3 @@ Organização equipe/entidades:
 
 
 
-- planeta nome(String), quantidadeLuas(Int), habitavel sim ou nao (Bool), tipo (String) - Jamili
-
